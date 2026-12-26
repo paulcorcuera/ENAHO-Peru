@@ -1,0 +1,13 @@
+year,url,path,sha256,extract
+2011,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/302-Modulo03.zip,archives/302-Modulo03.zip,,panel/2007-2011
+2015,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/529-Modulo03.zip,archives/529-Modulo03.zip,,panel/2011-2015
+2016,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/614-Modulo03.zip,archives/614-Modulo03.zip,,panel/2012-2016
+2017,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/612-Modulo03.zip,archives/612-Modulo03.zip,,panel/2013-2017
+2018,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/651-Modulo1475.zip,archives/651-Modulo1475.zip,,panel/2014-2018
+2019,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/699-Modulo1475.zip,archives/699-Modulo1475.zip,,panel/2015-2019
+2020,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/743-Modulo1475.zip,archives/743-Modulo1475.zip,,panel/2016-2020
+2021,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/763-Modulo1475.zip,archives/763-Modulo1475.zip,,panel/2017-2021
+2022,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/845-Modulo1475.zip,archives/845-Modulo1475.zip,,panel/2018-2022
+2023,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/912-Modulo1475.zip,archives/912-Modulo1475.zip,,panel/2019-2023
+2024,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/978-Modulo1479.zip,archives/978-Modulo1479.zip,,panel/2020-2024
+2025,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/1041-Modulo1479.zip,archives/1041-Modulo1479.zip,a9be9b117f326dccb6ce04929ad46206775018e390b87714e9149698ea6ffe87,panel/2021-2025
