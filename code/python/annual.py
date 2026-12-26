@@ -239,5 +239,3 @@ def annual(root, year):
     save(roster, f"survey_{year}", KEY)
     sample = labor(roster, year)
     save(sample, f"personas_{year}", KEY)
-
-

@@ -36,10 +36,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("first", type=int)
     parser.add_argument("last", type=int)
-    parser.add_argument("--target", choices=("annual", "panel", "all"), default="all")
+    parser.add_argument("--target", choices=("annual", "panel", "all", "quarterly"), default="all")
     args = parser.parse_args()
     if not 2007 <= args.first <= args.last <= 2025 or (args.target == "panel" and args.first == args.last):
         parser.error("Intervalo sin datos")
+    if args.target == "quarterly":
+        for q in range(1, 5):
+            compare(f"hogares_2025_T{q}", KEY[:3], KEY[:3] + ["mes", "ubigeo"])
+        raise SystemExit()
     if args.target != "panel":
         for y in range(args.first, args.last + 1):
             for file in ["hogares", "survey", "personas"]:

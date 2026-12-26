@@ -62,6 +62,20 @@ Lea las cuatro claves anuales y `ubigeo` como texto para conservar ceros a la iz
 - En 2024 y 2025 se reconstruyen `ocupinf` y `emplpsec` a partir de empleo y salud. La especificación usa actividad, registro de la unidad, tamaño, categoría laboral y seguro financiado por el empleador. `pobre` vale 1 para los códigos 1 y 2 de `pobreza` de la Sumaria anual.
 - En el panel se requieren claves completas, coincidencia de sexo, cambio de edad de cero a dos años y factor longitudinal positivo. `peso_o` y `peso_d` conservan los factores transversales. Para los pares con origen entre 2020 y 2022 se cruzan las ocho claves de los enlaces de 2020–24 con los factores publicados en 2019–23.
 
+## Vivienda por trimestre de 2025
+
+Para preparar las bases de vivienda que utiliza el ingreso mínimo referencial ejecute una de las dos opciones.
+
+~~~stata
+do master.do 2025 2025 fetch quarterly
+~~~
+
+~~~sh
+python master.py 2025 2025 --target quarterly
+~~~
+
+Cada `hogares_2025_T1` a `hogares_2025_T4` conserva código de hogar, mes, geografía, resultado de entrevista y factor trimestral del módulo 01. Se incluye la no respuesta. El archivo de rutinas del INEI queda descomprimido en `data/raw/trimestral/2025/rutinas` para que [Yarpuy](https://github.com/paulcorcuera/Yarpuy) pueda leer el IPC por ciudad. Los dos programas dejan los precios sin transformar. Al completar las dos rutas, `python tests/compare.py 2025 2025 --target quarterly` verifica las cuatro bases.
+
 ## Procedencia y verificación
 
 [Encuestas del INEI](https://proyectos.inei.gob.pe/iinei/srienaho/Consulta_encuesta2.asp) permite consultar las ediciones anuales y de panel. [sources.csv](spec/sources.csv) enumera los módulos 02, 03, 04, 05 y 34. [panels.csv](spec/panels.csv) identifica la edición longitudinal por su último año. [links.csv](spec/links.csv) especifica el indicador y el ponderador de cada par. [variables.txt](spec/variables.txt) enumera los campos comunes. Los programas incorporan las diferencias por año en el momento de la lectura.

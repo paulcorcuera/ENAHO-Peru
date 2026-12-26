@@ -21,7 +21,7 @@ def main():
     parser.add_argument("first", type=int, nargs="?", default=2007)
     parser.add_argument("last", type=int, nargs="?", default=2025)
     parser.add_argument("--local", action="store_true", help="Usar archivos descomprimidos")
-    parser.add_argument("--target", choices=("annual", "panel", "all"), default="all")
+    parser.add_argument("--target", choices=("annual", "panel", "all", "quarterly"), default="all")
     args = parser.parse_args()
     if not 2007 <= args.first <= args.last <= 2025:
         parser.error("Se requiere 2007 <= inicio <= fin <= 2025.")
@@ -30,6 +30,14 @@ def main():
     if args.local:
         raw = Path(os.environ.get("ENAHO_RAW", raw))
         panels = Path(os.environ.get("ENAHO_PANEL", panels))
+    if args.target == "quarterly":
+        from quarterly import quarterly
+        if args.last != 2025:
+            parser.error("La edición trimestral cubre 2025.")
+        if not args.local:
+            fetch(2025, 2025, "spec/imr.csv")
+        quarterly(raw)
+        return
     if args.target != "panel":
         if not args.local:
             fetch(args.first, args.last, "spec/sources.csv")

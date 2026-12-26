@@ -9,7 +9,7 @@ if "`last'"=="" local last 2025
 if "`mode'"=="" local mode fetch
 if "`target'"=="" local target all
 assert inrange(`first',2007,2025) & inrange(`last',`first',2025)
-assert inlist("`mode'","fetch","local") & inlist("`target'","annual","all","panel")
+assert inlist("`mode'","fetch","local") & inlist("`target'","annual","all","panel","quarterly")
 capture mkdir output
 capture mkdir output/stata
 
@@ -62,6 +62,12 @@ if "`mode'"=="local" {
     local p : environment ENAHO_PANEL
     if "`r'"!="" local raw "`r'"
     if "`p'"!="" local panels "`p'"
+}
+if "`target'"=="quarterly" {
+    assert `last'==2025
+    if "`mode'"=="fetch" do code/download/fetch.do 2025 2025 spec/imr.csv
+    do code/stata/quarterly.do "`raw'"
+    exit
 }
 if "`target'"!="panel" {
     if "`mode'"=="fetch" do code/download/fetch.do `first' `last'
